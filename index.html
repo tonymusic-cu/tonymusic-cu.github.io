@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TonyMusic</title>
+<meta name="description" content="Música nueva de talento cubano. Escucha y descarga.">
+<meta name="theme-color" content="#0b0b12">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#" id="logo">TonyMusic</a>
+  <label class="search">
+    <span class="sr">Buscar</span>
+    <input id="q" type="search" placeholder="Buscar canción o artista" autocomplete="off">
+  </label>
+</header>
+
+<main>
+  <section id="hero" class="hero" aria-live="polite"></section>
+
+  <nav id="genres" class="chips" aria-label="Géneros"></nav>
+
+  <section>
+    <div class="sec-head">
+      <h2 id="songsTitle">Canciones</h2>
+      <button id="clear" class="link" hidden>Quitar filtros</button>
+    </div>
+    <div id="songs" class="grid"></div>
+    <p id="empty" class="empty" hidden>No encontramos nada con ese filtro.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Artistas</h2></div>
+    <div id="artists" class="artists"></div>
+  </section>
+
+  <section class="cta">
+    <h2>¿Eres artista?</h2>
+    <p>Publica tu música en TonyMusic y deja que te escuchen. Escríbeme y lo coordinamos.</p>
+    <a id="wa" class="btn" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="year"></span> TonyMusic · Todas las canciones pertenecen a sus autores.
+</footer>
+
+<div id="player" class="player" hidden>
+  <div class="p-info">
+    <div id="pCover" class="cover mini"></div>
+    <div class="p-text"><b id="pTitle"></b><span id="pArtist"></span></div>
+  </div>
+  <div class="p-center">
+    <div class="p-btns">
+      <button id="prev" class="icon-btn" aria-label="Anterior"></button>
+      <button id="play" class="icon-btn big" aria-label="Reproducir"></button>
+      <button id="next" class="icon-btn" aria-label="Siguiente"></button>
+    </div>
+    <div class="p-seek">
+      <span id="tCur">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición">
+      <span id="tDur">0:00</span>
+    </div>
+  </div>
+  <div class="p-extra">
+    <a id="pDl" class="icon-btn" href="#" download aria-label="Descargar"></a>
+    <button id="pShare" class="icon-btn" aria-label="Compartir"></button>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

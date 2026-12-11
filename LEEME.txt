@@ -1,0 +1,19 @@
+TonyMusic - primera version
+
+Archivos:
+  index.html, style.css, app.js  -> la web (no hace falta tocarlos)
+  musica.json                    -> nombre del sitio, WhatsApp, generos y canciones
+  audio/                         -> los mp3
+  covers/                        -> las portadas (opcional)
+
+Para agregar una cancion: copia el mp3 a audio/, la portada a covers/ y
+agrega una linea en "songs" de musica.json:
+  { "id": "unico-1", "title": "Titulo", "artist": "Artista", "genre": "salsa",
+    "file": "audio/archivo.mp3", "cover": "covers/archivo.jpg", "date": "2026-12-11" }
+(si no hay portada, se quita "cover" y el sitio genera una con el color del genero)
+
+Cambiar nombre del sitio y numero de WhatsApp: seccion "site" de musica.json.
+(el numero con codigo de pais, sin + ni espacios, ej: 5353000000)
+
+Publicar: subir todo a un repositorio de GitHub y activar
+Settings > Pages > Deploy from a branch > main / (root).

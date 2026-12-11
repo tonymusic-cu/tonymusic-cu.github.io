@@ -1,0 +1,21 @@
+{
+  "site": {
+    "name": "TonyMusic",
+    "tagline": "Música nueva de talento cubano. Escucha y descarga.",
+    "whatsapp": "5350000000"
+  },
+  "genres": [
+    { "id": "reguetón", "name": "Reguetón", "colors": ["#ff2d87", "#ff8a00"] },
+    { "id": "reparto", "name": "Reparto", "colors": ["#00d4ff", "#00ff94"] },
+    { "id": "salsa", "name": "Salsa", "colors": ["#ff3b3b", "#ffc400"] },
+    { "id": "pop", "name": "Pop", "colors": ["#9b5cff", "#ff6ad5"] }
+  ],
+  "songs": [
+    { "id": "demo-1", "title": "Noche de Fuego", "artist": "Artista Demo 1", "genre": "reguetón", "file": "audio/demo1.mp3", "date": "2026-12-11" },
+    { "id": "demo-2", "title": "Calle Arriba", "artist": "Artista Demo 2", "genre": "reparto", "file": "audio/demo2.mp3", "date": "2026-12-10" },
+    { "id": "demo-3", "title": "Sabor Total", "artist": "Artista Demo 3", "genre": "salsa", "file": "audio/demo3.mp3", "date": "2026-12-09" },
+    { "id": "demo-4", "title": "Luz de Luna", "artist": "Artista Demo 1", "genre": "pop", "file": "audio/demo4.mp3", "date": "2026-12-08" },
+    { "id": "demo-5", "title": "Pa' la Esquina", "artist": "Artista Demo 2", "genre": "reparto", "file": "audio/demo5.mp3", "date": "2026-12-07" },
+    { "id": "demo-6", "title": "Bailando Contigo", "artist": "Artista Demo 3", "genre": "reguetón", "file": "audio/demo6.mp3", "date": "2026-12-06" }
+  ]
+}
