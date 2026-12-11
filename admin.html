@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TonyMusic · Administración</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{padding-bottom:40px}
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px}
+  h1{font-size:1.4rem;margin:6px 0 2px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+  .box h2{margin-bottom:12px}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 5px}
+  input[type=text],input[type=password],select{
+    width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);outline:none;color:var(--text)
+  }
+  input:focus,select:focus{border-color:var(--g1)}
+  input[type=file]{width:100%;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);color:var(--muted)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.row2{grid-template-columns:1fr}}
+  .go{
+    margin-top:18px;width:100%;border:0;border-radius:999px;padding:13px;font-weight:700;color:#fff;
+    background:linear-gradient(90deg,var(--g1),var(--g2));
+  }
+  .go:disabled{opacity:.45;cursor:not-allowed}
+  .ghostb{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--text)}
+  .msg{margin-top:12px;font-size:.92rem;line-height:1.4;white-space:pre-wrap}
+  .msg.ok{color:#4ade80}
+  .msg.err{color:#ff6b6b}
+  .msg.info{color:var(--muted)}
+  details{margin-top:12px;color:var(--muted);font-size:.9rem}
+  details summary{cursor:pointer;color:var(--text)}
+  details ol{padding-left:20px;line-height:1.5}
+  code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:.85em}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .item{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg);border-radius:12px}
+  .item .tx{flex:1;min-width:0}
+  .item b,.item span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item span{color:var(--muted);font-size:.82rem}
+  .del{background:none;border:1px solid #5a2a35;color:#ff8a9a;border-radius:999px;padding:6px 12px}
+  .bar{height:6px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:12px;display:none}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .3s}
+  .lock{opacity:.5;pointer-events:none}
+  .back{display:inline-block;margin-bottom:8px;color:var(--muted);text-decoration:none;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Volver a la web</a>
+  <h1>Administración</h1>
+  <p class="sub">Sube y quita canciones de TonyMusic.</p>
+
+  <section class="box" id="connBox">
+    <h2>1. Conexión con GitHub</h2>
+    <label for="token">Token de acceso</label>
+    <input id="token" type="password" autocomplete="off" placeholder="Pega aquí tu token">
+    <details id="repoDet">
+      <summary>Repositorio (ya viene configurado)</summary>
+      <label for="owner">Propietario</label><input id="owner" type="text" value="tonymusic-cu">
+      <label for="repo">Repositorio</label><input id="repo" type="text" value="tonymusic-cu.github.io">
+      <label for="branch">Rama</label><input id="branch" type="text" value="main">
+    </details>
+    <button id="conn" class="go" type="button">Guardar y conectar</button>
+    <div id="connMsg" class="msg info"></div>
+    <details>
+      <summary>¿Cómo creo el token?</summary>
+      <ol>
+        <li>Entra a <code>github.com/settings/personal-access-tokens/new</code></li>
+        <li>Nombre: <code>TonyMusic</code>. Expiración: la que prefieras (por ejemplo 1 año).</li>
+        <li>En "Resource owner" elige <code>tonymusic-cu</code>.</li>
+        <li>En "Repository access" elige <b>Only select repositories</b> y marca <code>tonymusic-cu.github.io</code>.</li>
+        <li>En "Permissions → Repository permissions" pon <b>Contents: Read and write</b>.</li>
+        <li>Pulsa <b>Generate token</b>, copia el texto que empieza con <code>github_pat_</code> y pégalo arriba.</li>
+      </ol>
+      <p>El token se guarda solo en este dispositivo y solo funciona para este repositorio. No lo compartas con nadie.</p>
+    </details>
+  </section>
+
+  <section class="box lock" id="upBox">
+    <h2>2. Subir una canción</h2>
+    <label for="audioF">Canción (archivo mp3)</label>
+    <input id="audioF" type="file" accept=".mp3,audio/mpeg">
+    <label for="coverF">Portada (opcional, imagen JPG o PNG)</label>
+    <input id="coverF" type="file" accept="image/*">
+    <div class="row2">
+      <div><label for="artist">Artista</label><input id="artist" type="text" list="artistList" autocomplete="off"><datalist id="artistList"></datalist></div>
+      <div><label for="title">Título</label><input id="title" type="text" autocomplete="off"></div>
+    </div>
+    <label for="genre">Género</label>
+    <select id="genre"></select>
+    <button id="up" class="go" type="button">Subir canción</button>
+    <div class="bar" id="bar"><i></i></div>
+    <div id="upMsg" class="msg info"></div>
+  </section>
+
+  <section class="box lock" id="listBox">
+    <h2>3. Canciones publicadas</h2>
+    <div id="list" class="list"></div>
+    <div id="listMsg" class="msg info"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var LS = 'tonymusic_admin';
+  var cfg = {};
+  try { cfg = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) {}
+  var catalog = null, busy = false;
+
+  ['token', 'owner', 'repo', 'branch'].forEach(function (k) { if (cfg[k]) $('#' + k).value = cfg[k]; });
+
+  function saveCfg() {
+    cfg = { token: $('#token').value.trim(), owner: $('#owner').value.trim(), repo: $('#repo').value.trim(), branch: $('#branch').value.trim() || 'main' };
+    try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) {}
+  }
+  function say(sel, text, kind) { var e = $(sel); e.textContent = text || ''; e.className = 'msg ' + (kind || 'info'); }
+  function progress(p) {
+    var b = $('#bar'); b.style.display = p == null ? 'none' : 'block';
+    if (p != null) b.firstElementChild.style.width = p + '%';
+  }
+
+  /* ---------- API de GitHub ---------- */
+  function api(path, opts) {
+    opts = opts || {};
+    var h = { 'Authorization': 'Bearer ' + cfg.token, 'Accept': opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (opts.body) h['Content-Type'] = 'application/json';
+    return fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + path, {
+      method: opts.method || 'GET', headers: h, cache: 'no-store',
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.text().then(function (t) {
+          var m = t; try { m = JSON.parse(t).message || t; } catch (e) {}
+          var err = new Error(r.status + ': ' + m); err.status = r.status; throw err;
+        });
+      }
+      return opts.raw ? r.text() : r.json();
+    });
+  }
+  function explain(e) {
+    if (e.status === 401) return 'El token no es válido o expiró. Crea uno nuevo.';
+    if (e.status === 403 || e.status === 404) return 'El token no tiene permiso sobre este repositorio (o el nombre está mal). Revisa que tenga Contents: Read and write.';
+    if (e.message && /Failed to fetch|NetworkError/i.test(e.message)) return 'No hay conexión con GitHub. Revisa tu Internet e inténtalo otra vez.';
+    return e.message || String(e);
+  }
+
+  function loadCatalog() {
+    return api('/contents/musica.json?ref=' + encodeURIComponent(cfg.branch), { raw: true }).then(function (t) {
+      catalog = JSON.parse(t);
+      return catalog;
+    });
+  }
+
+  function commitFiles(message, files) {
+    var headSha, baseTree, entries = [];
+    return api('/git/ref/heads/' + cfg.branch).then(function (ref) {
+      headSha = ref.object.sha;
+      return api('/git/commits/' + headSha);
+    }).then(function (c) {
+      baseTree = c.tree.sha;
+      var chain = Promise.resolve();
+      files.forEach(function (f) {
+        chain = chain.then(function () {
+          if (f.remove) { entries.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); return; }
+          var body = f.b64 != null ? { content: f.b64, encoding: 'base64' } : { content: f.text, encoding: 'utf-8' };
+          return api('/git/blobs', { method: 'POST', body: body }).then(function (b) {
+            entries.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+          });
+        });
+      });
+      return chain;
+    }).then(function () {
+      return api('/git/trees', { method: 'POST', body: { base_tree: baseTree, tree: entries } });
+    }).then(function (t) {
+      return api('/git/commits', { method: 'POST', body: { message: message, tree: t.sha, parents: [headSha] } });
+    }).then(function (c) {
+      return api('/git/refs/heads/' + cfg.branch, { method: 'PATCH', body: { sha: c.sha } });
+    });
+  }
+
+  /* ---------- utilidades ---------- */
+  function slug(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'cancion';
+  }
+  function fileB64(file) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result).split(',')[1] || ''); };
+      r.onerror = function () { rej(new Error('No se pudo leer el archivo.')); };
+      r.readAsDataURL(file);
+    });
+  }
+  function coverB64(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var S = 700, c = document.createElement('canvas'); c.width = c.height = S;
+        var side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+        c.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, S, S);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('La portada no es una imagen válida.')); };
+      img.src = url;
+    });
+  }
+  function today() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function pretty(c) { return JSON.stringify(c, null, 2) + '\n'; }
+
+  /* ---------- interfaz ---------- */
+  function fillUI() {
+    var g = $('#genre'); g.textContent = '';
+    catalog.genres.forEach(function (x) { var o = document.createElement('option'); o.value = x.id; o.textContent = x.name; g.appendChild(o); });
+    var dl = $('#artistList'); dl.textContent = '';
+    var seen = {};
+    catalog.songs.forEach(function (s) { if (!seen[s.artist]) { seen[s.artist] = 1; var o = document.createElement('option'); o.value = s.artist; dl.appendChild(o); } });
+    renderList();
+    $('#upBox').classList.remove('lock'); $('#listBox').classList.remove('lock');
+  }
+  function renderList() {
+    var box = $('#list'); box.textContent = '';
+    var songs = catalog.songs.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    if (!songs.length) say('#listMsg', 'Todavía no hay canciones.', 'info'); else say('#listMsg', songs.length + ' canciones publicadas.', 'info');
+    songs.forEach(function (s) {
+      var item = document.createElement('div'); item.className = 'item';
+      var tx = document.createElement('div'); tx.className = 'tx';
+      var b = document.createElement('b'); b.textContent = s.title;
+      var sp = document.createElement('span'); sp.textContent = s.artist + ' · ' + s.genre + ' · ' + (s.date || '');
+      tx.appendChild(b); tx.appendChild(sp);
+      var del = document.createElement('button'); del.className = 'del'; del.type = 'button'; del.textContent = 'Quitar';
+      del.addEventListener('click', function () { removeSong(s); });
+      item.appendChild(tx); item.appendChild(del); box.appendChild(item);
+    });
+  }
+
+  function connect() {
+    saveCfg();
+    if (!cfg.token) { say('#connMsg', 'Pega primero tu token.', 'err'); return; }
+    say('#connMsg', 'Conectando…', 'info');
+    api('').then(function (r) {
+      if (r.permissions && r.permissions.push === false) throw Object.assign(new Error('El token solo puede leer. Necesita Contents: Read and write.'), { status: 0 });
+      return loadCatalog();
+    }).then(function () {
+      say('#connMsg', 'Conectado a ' + cfg.owner + '/' + cfg.repo + '. Ya puedes subir canciones.', 'ok');
+      fillUI();
+    }).catch(function (e) { say('#connMsg', explain(e), 'err'); });
+  }
+
+  function upload() {
+    if (busy) return;
+    var audio = $('#audioF').files[0], cover = $('#coverF').files[0];
+    var artist = $('#artist').value.trim(), title = $('#title').value.trim(), genre = $('#genre').value;
+    if (!audio) return say('#upMsg', 'Elige el archivo mp3.', 'err');
+    if (!/\.mp3$/i.test(audio.name) && audio.type !== 'audio/mpeg') return say('#upMsg', 'La canción debe ser un archivo .mp3. Si está en otro formato (m4a, wav…), conviértela a mp3 primero.', 'err');
+    if (audio.size > 90 * 1024 * 1024) return say('#upMsg', 'El archivo pesa más de 90 MB, GitHub no lo admite.', 'err');
+    if (!artist || !title) return say('#upMsg', 'Escribe el artista y el título.', 'err');
+    if (audio.size > 15 * 1024 * 1024 && !confirm('Este mp3 pesa ' + (audio.size / 1048576).toFixed(1) + ' MB. En el móvil cargará lento. ¿Subirlo igual?')) return;
+
+    busy = true; $('#up').disabled = true; progress(8);
+    say('#upMsg', 'Preparando archivos…', 'info');
+    var data = {};
+    Promise.all([fileB64(audio), cover ? coverB64(cover) : Promise.resolve(null)]).then(function (r) {
+      data.audio = r[0]; data.cover = r[1]; progress(25);
+      say('#upMsg', 'Revisando el catálogo…', 'info');
+      return loadCatalog();
+    }).then(function () {
+      var ids = {}; catalog.songs.forEach(function (s) { ids[s.id] = 1; });
+      var base = slug(artist + ' ' + title), id = base, n = 2;
+      while (ids[id]) id = base + '-' + (n++);
+      var song = { id: id, title: title, artist: artist, genre: genre, file: 'audio/' + id + '.mp3', date: today() };
+      var files = [{ path: song.file, b64: data.audio }];
+      if (data.cover) { song.cover = 'covers/' + id + '.jpg'; files.push({ path: song.cover, b64: data.cover }); }
+      catalog.songs.push(song);
+      files.push({ path: 'musica.json', text: pretty(catalog) });
+      progress(45); say('#upMsg', 'Subiendo a GitHub…', 'info');
+      return commitFiles('Nueva canción: ' + artist + ' - ' + title, files);
+    }).then(function () {
+      progress(100);
+      say('#upMsg', 'Listo. La canción ya está subida. La web se actualiza en 1 o 2 minutos.', 'ok');
+      $('#audioF').value = ''; $('#coverF').value = ''; $('#title').value = '';
+      renderList(); fillArtists();
+      setTimeout(function () { progress(null); }, 1500);
+    }).catch(function (e) {
+      progress(null); say('#upMsg', 'No se pudo subir: ' + explain(e), 'err');
+      loadCatalog().then(function () { renderList(); }).catch(function () {});
+    }).then(function () { busy = false; $('#up').disabled = false; });
+  }
+  function fillArtists() {
+    var dl = $('#artistList'); dl.textContent = ''; var seen = {};
+    catalog.songs.forEach(function (s) { if (!seen[s.artist]) { seen[s.artist] = 1; var o = document.createElement('option'); o.value = s.artist; dl.appendChild(o); } });
+  }
+
+  function removeSong(song) {
+    if (busy) return;
+    if (!confirm('¿Quitar "' + song.title + '" de ' + song.artist + '? Se borrarán también sus archivos.')) return;
+    busy = true; say('#listMsg', 'Quitando…', 'info');
+    loadCatalog().then(function () {
+      catalog.songs = catalog.songs.filter(function (s) { return s.id !== song.id; });
+      var files = [{ path: 'musica.json', text: pretty(catalog) }];
+      var used = {}; catalog.songs.forEach(function (s) { used[s.file] = 1; if (s.cover) used[s.cover] = 1; });
+      [song.file, song.cover].forEach(function (p) {
+        if (p && /^(audio|covers)\/[^\/]+$/.test(p) && !used[p]) files.push({ path: p, remove: true });
+      });
+      return commitFiles('Quitar canción: ' + song.artist + ' - ' + song.title, files);
+    }).then(function () {
+      renderList(); fillArtists();
+      say('#listMsg', 'Canción quitada. La web se actualiza en 1 o 2 minutos.', 'ok');
+    }).catch(function (e) {
+      say('#listMsg', 'No se pudo quitar: ' + explain(e), 'err');
+    }).then(function () { busy = false; });
+  }
+
+  $('#conn').addEventListener('click', connect);
+  $('#up').addEventListener('click', upload);
+  if (cfg.token) connect();
+})();
+</script>
+</body>
+</html>
