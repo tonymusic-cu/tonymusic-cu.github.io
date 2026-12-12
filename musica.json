@@ -48,14 +48,6 @@
       "date": "2026-12-09"
     },
     {
-      "id": "demo-4",
-      "title": "Luz de Luna",
-      "artist": "Artista Demo 1",
-      "genre": "pop",
-      "file": "audio/demo4.mp3",
-      "date": "2026-12-08"
-    },
-    {
       "id": "demo-6",
       "title": "Bailando Contigo",
       "artist": "Artista Demo 3",
