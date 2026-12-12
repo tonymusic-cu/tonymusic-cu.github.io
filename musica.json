@@ -40,14 +40,6 @@
   ],
   "songs": [
     {
-      "id": "demo-2",
-      "title": "Calle Arriba",
-      "artist": "Artista Demo 2",
-      "genre": "reparto",
-      "file": "audio/demo2.mp3",
-      "date": "2026-12-10"
-    },
-    {
       "id": "demo-3",
       "title": "Sabor Total",
       "artist": "Artista Demo 3",
