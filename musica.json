@@ -72,14 +72,6 @@
       "date": "2026-12-08"
     },
     {
-      "id": "demo-5",
-      "title": "Pa' la Esquina",
-      "artist": "Artista Demo 2",
-      "genre": "reparto",
-      "file": "audio/demo5.mp3",
-      "date": "2026-12-07"
-    },
-    {
       "id": "demo-6",
       "title": "Bailando Contigo",
       "artist": "Artista Demo 3",
