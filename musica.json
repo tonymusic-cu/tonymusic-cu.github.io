@@ -40,14 +40,6 @@
   ],
   "songs": [
     {
-      "id": "demo-1",
-      "title": "Noche de Fuego",
-      "artist": "Artista Demo 1",
-      "genre": "reguetón",
-      "file": "audio/demo1.mp3",
-      "date": "2026-12-11"
-    },
-    {
       "id": "demo-2",
       "title": "Calle Arriba",
       "artist": "Artista Demo 2",
