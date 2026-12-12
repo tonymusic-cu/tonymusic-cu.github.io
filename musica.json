@@ -40,14 +40,6 @@
   ],
   "songs": [
     {
-      "id": "demo-3",
-      "title": "Sabor Total",
-      "artist": "Artista Demo 3",
-      "genre": "salsa",
-      "file": "audio/demo3.mp3",
-      "date": "2026-12-09"
-    },
-    {
       "id": "leandro-prueba",
       "title": "Prueba",
       "artist": "Leandro",
