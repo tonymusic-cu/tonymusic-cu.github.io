@@ -44,6 +44,8 @@
   .bar{height:6px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:12px;display:none}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .3s}
   .lock{opacity:.5;pointer-events:none}
+  .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:.9rem}
+  .links a,details a{color:#ff6ab0}
   .back{display:inline-block;margin-bottom:8px;color:var(--muted);text-decoration:none;font-size:.9rem}
 </style>
 </head>
@@ -57,6 +59,10 @@
     <h2>1. Conexión con GitHub</h2>
     <label for="token">Token de acceso</label>
     <input id="token" type="password" autocomplete="off" placeholder="Pega aquí tu token">
+    <p class="links">
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear token nuevo ↗</a>
+      <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Ver o regenerar mis tokens ↗</a>
+    </p>
     <details id="repoDet">
       <summary>Repositorio (ya viene configurado)</summary>
       <label for="owner">Propietario</label><input id="owner" type="text" value="tonymusic-cu">
@@ -68,7 +74,7 @@
     <details>
       <summary>¿Cómo creo el token?</summary>
       <ol>
-        <li>Entra a <code>github.com/settings/personal-access-tokens/new</code></li>
+        <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new ↗</a></li>
         <li>Nombre: <code>TonyMusic</code>. Expiración: la que prefieras (por ejemplo 1 año).</li>
         <li>En "Resource owner" elige <code>tonymusic-cu</code>.</li>
         <li>En "Repository access" elige <b>Only select repositories</b> y marca <code>tonymusic-cu.github.io</code>.</li>
