@@ -48,14 +48,6 @@
       "date": "2026-12-09"
     },
     {
-      "id": "demo-6",
-      "title": "Bailando Contigo",
-      "artist": "Artista Demo 3",
-      "genre": "reguetón",
-      "file": "audio/demo6.mp3",
-      "date": "2026-12-06"
-    },
-    {
       "id": "leandro-prueba",
       "title": "Prueba",
       "artist": "Leandro",
