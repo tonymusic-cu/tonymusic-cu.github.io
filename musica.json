@@ -95,6 +95,15 @@
       "file": "audio/leandro-prueba.mp3",
       "date": "2026-12-12",
       "cover": "covers/leandro-prueba.jpg"
+    },
+    {
+      "id": "tony-por-seguir-tus-pasos-me-cague-los-pies",
+      "title": "Por seguir tus pasos me cague los pies",
+      "artist": "Tony",
+      "genre": "pop",
+      "file": "audio/tony-por-seguir-tus-pasos-me-cague-los-pies.mp3",
+      "date": "2026-12-12",
+      "cover": "covers/tony-por-seguir-tus-pasos-me-cague-los-pies.jpg"
     }
   ]
 }
